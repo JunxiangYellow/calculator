@@ -28,32 +28,53 @@ def divide(a: float, b: float) -> float:
 
 def power(a: float, b: float) -> float:
     """返回 a 的 b 次方；0 的 0 次方按 Python 约定返回 1。"""
-    return a**b
+    if a == 0 and b < 0:
+        raise ValueError("0 不能取负次方")
+    if a < 0 and not float(b).is_integer():
+        raise ValueError("负数不能取非整数次方")
+    try:
+        return a**b
+    except OverflowError:
+        raise ValueError("结果超出浮点范围") from None
+
+
+def parse_number(text: str) -> float:
+    """把输入文本转成浮点数；非法输入抛出 ValueError。"""
+    try:
+        return float(text)
+    except ValueError:
+        raise ValueError("请输入有效数字") from None
 
 
 def main() -> None:
     """命令行入口：按提示选择运算并输入两个数。"""
     print("计算器：1) 加法  2) 减法  3) 乘法  4) 除法  5) 幂运算")
     choice = input("选择 1-5: ").strip()
-    a = float(input("输入第一个数: "))
-    b = float(input("输入第二个数: "))
 
-    if choice == "1":
-        result = add(a, b)
-    elif choice == "2":
-        result = subtract(a, b)
-    elif choice == "3":
-        result = multiply(a, b)
-    elif choice == "4":
-        try:
-            result = divide(a, b)
-        except ValueError as error:
-            print(f"错误: {error}")
-            return
-    elif choice == "5":
-        result = power(a, b)
-    else:
+    if choice not in {"1", "2", "3", "4", "5"}:
         raise SystemExit("无效选项")
+
+    try:
+        a = parse_number(input("输入第一个数: "))
+        b = parse_number(input("输入第二个数: "))
+    except ValueError as error:
+        print(f"错误: {error}")
+        raise SystemExit(1)
+
+    try:
+        if choice == "1":
+            result = add(a, b)
+        elif choice == "2":
+            result = subtract(a, b)
+        elif choice == "3":
+            result = multiply(a, b)
+        elif choice == "4":
+            result = divide(a, b)
+        else:
+            result = power(a, b)
+    except ValueError as error:
+        print(f"错误: {error}")
+        raise SystemExit(1)
 
     print(f"结果: {result}")
 
