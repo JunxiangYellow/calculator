@@ -7,7 +7,7 @@ from pathlib import Path
 # 把项目根目录加入模块搜索路径，保证从任意目录运行都能导入 calc
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from calc import add, divide, multiply, subtract
+from calc import add, divide, multiply, power, subtract
 
 
 class TestAdd(unittest.TestCase):
@@ -62,6 +62,23 @@ class TestDivide(unittest.TestCase):
     def test_divide_by_zero(self):
         with self.assertRaisesRegex(ValueError, "除数不能为零"):
             divide(1, 0)
+
+
+class TestPower(unittest.TestCase):
+    def test_positive(self):
+        self.assertEqual(power(2, 3), 8)
+
+    def test_negative_exponent(self):
+        self.assertAlmostEqual(power(2, -1), 0.5, places=7)
+
+    def test_zero_exponent(self):
+        self.assertEqual(power(5, 0), 1)
+
+    def test_zero_base_zero_exponent(self):
+        self.assertEqual(power(0, 0), 1)
+
+    def test_float_exponent(self):
+        self.assertAlmostEqual(power(4, 0.5), 2.0, places=7)
 
 
 if __name__ == "__main__":
