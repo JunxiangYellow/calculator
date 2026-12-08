@@ -49,11 +49,15 @@ python -m venv .venv
 
 ```text
 calculator\
-├── calc.py                 计算器实现
-├── tests\                  单元测试
-├── .github\                CI 工作流
-├── pyproject.toml          ruff 与 coverage 配置
-├── requirements-dev.txt    开发依赖
+├── calc.py                       计算器实现
+├── tests\                        单元测试
+├── .github\
+│   ├── workflows\                CI 工作流
+│   ├── ISSUE_TEMPLATE\           Issue 模板
+│   └── pull_request_template.md  PR（Pull Request，合并请求）模板
+├── pyproject.toml                ruff 与 coverage 配置
+├── requirements-dev.txt          开发依赖
+├── CONTRIBUTING.md               贡献指南
 ├── .gitignore
 └── README.md
 ```
@@ -65,6 +69,10 @@ calculator\
 - 合并使用 `merge --no-ff`，保留合并提交
 - 发布用附注 tag：`vX.Y.Z`
 
+## 贡献
+
+分支命名、提交信息、PR 与发布流程详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
 ## 状态
 
-已实现加减乘除和幂运算五个运算，含 31 个单元测试、ruff 风格检查、覆盖率门槛与 GitHub Actions CI。
+已实现加减乘除和幂运算五个运算，含 31 个单元测试、ruff 风格检查、覆盖率门槛与 GitHub Actions CI（Continuous Integration，持续集成）。
