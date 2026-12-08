@@ -8,6 +8,7 @@ Python 计算器练习项目，用于实践 GitHub Flow 工作流。
 - 减法 `subtract(a, b)`
 - 乘法 `multiply(a, b)`
 - 除法 `divide(a, b)`，除数为零时抛出 `ValueError`
+- 幂运算 `power(a, b)`
 
 ## 运行
 
@@ -15,10 +16,10 @@ Python 计算器练习项目，用于实践 GitHub Flow 工作流。
 python calc.py
 ```
 
-按提示选择 1-4：
+按提示选择 1-5：
 
 ```text
-1) 加法  2) 减法  3) 乘法  4) 除法
+1) 加法  2) 减法  3) 乘法  4) 除法  5) 幂运算
 ```
 
 ## 测试
@@ -47,4 +48,4 @@ calculator\
 
 ## 状态
 
-已实现加减乘除四个运算，含 15 个单元测试与 GitHub Actions CI。
+已实现加减乘除和幂运算五个运算，含 20 个单元测试与 GitHub Actions CI。
