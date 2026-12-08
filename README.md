@@ -2,15 +2,23 @@
 
 Python 计算器练习项目，用于实践 GitHub Flow 工作流。
 
-## 计划功能
+## 功能
 
 - 加法 `add(a, b)`
+- 减法 `subtract(a, b)`
 - 乘法 `multiply(a, b)`
+- 除法 `divide(a, b)`，除数为零时抛出 `ValueError`
 
 ## 运行
 
 ```powershell
 python calc.py
+```
+
+按提示选择 1-4：
+
+```text
+1) 加法  2) 减法  3) 乘法  4) 除法
 ```
 
 ## 测试
@@ -25,8 +33,7 @@ python -m unittest discover -s tests -v
 calculator\
 ├── calc.py                 计算器实现
 ├── tests\                  单元测试
-├── .github\                PR 模板与 CI 工作流
-├── docs\                   流程说明
+├── .github\                CI 工作流
 ├── .gitignore
 └── README.md
 ```
@@ -40,4 +47,4 @@ calculator\
 
 ## 状态
 
-仓库初始化阶段，源码与测试待加入。
+已实现加减乘除四个运算，含 15 个单元测试与 GitHub Actions CI。
