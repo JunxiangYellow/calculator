@@ -7,7 +7,7 @@ from pathlib import Path
 # 把项目根目录加入模块搜索路径，保证从任意目录运行都能导入 calc
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from calc import add, divide, multiply, power, subtract
+from calc import add, divide, multiply, parse_number, power, subtract
 
 
 class TestAdd(unittest.TestCase):
@@ -79,6 +79,30 @@ class TestPower(unittest.TestCase):
 
     def test_float_exponent(self):
         self.assertAlmostEqual(power(4, 0.5), 2.0, places=7)
+
+    def test_negative_base_integer_exponent(self):
+        self.assertEqual(power(-2, 3), -8)
+
+    def test_zero_base_negative_exponent(self):
+        with self.assertRaisesRegex(ValueError, "0 不能取负次方"):
+            power(0, -1)
+
+    def test_negative_base_float_exponent(self):
+        with self.assertRaisesRegex(ValueError, "负数不能取非整数次方"):
+            power(-4, 0.5)
+
+    def test_overflow(self):
+        with self.assertRaisesRegex(ValueError, "结果超出浮点范围"):
+            power(10.0, 1000)
+
+
+class TestParseNumber(unittest.TestCase):
+    def test_valid(self):
+        self.assertEqual(parse_number("3.14"), 3.14)
+
+    def test_invalid(self):
+        with self.assertRaisesRegex(ValueError, "请输入有效数字"):
+            parse_number("abc")
 
 
 if __name__ == "__main__":
