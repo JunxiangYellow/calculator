@@ -59,7 +59,7 @@ def main() -> None:
         b = parse_number(input("输入第二个数: "))
     except ValueError as error:
         print(f"错误: {error}")
-        raise SystemExit(1)
+        raise SystemExit(1) from None
 
     try:
         if choice == "1":
@@ -74,7 +74,7 @@ def main() -> None:
             result = power(a, b)
     except ValueError as error:
         print(f"错误: {error}")
-        raise SystemExit(1)
+        raise SystemExit(1) from None
 
     print(f"结果: {result}")
 
