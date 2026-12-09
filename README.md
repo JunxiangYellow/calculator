@@ -54,6 +54,7 @@ calculator\
 ├── .github\
 │   ├── workflows\                CI 工作流
 │   ├── ISSUE_TEMPLATE\           Issue 模板
+│   ├── dependabot.yml            依赖自动更新
 │   └── pull_request_template.md  PR（Pull Request，合并请求）模板
 ├── pyproject.toml                ruff 与 coverage 配置
 ├── requirements-dev.txt          开发依赖
@@ -75,4 +76,4 @@ calculator\
 
 ## 状态
 
-已实现加减乘除和幂运算五个运算，含 32 个单元测试、ruff 风格检查、覆盖率门槛与 GitHub Actions CI（Continuous Integration，持续集成）。
+已实现加减乘除和幂运算五个运算，含 32 个单元测试、ruff 风格检查、覆盖率门槛与 Linux/Windows 双平台 CI（Continuous Integration，持续集成）。
