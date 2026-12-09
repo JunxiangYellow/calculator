@@ -1,3 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calculator"
+version = "1.2.1"
+description = "Python 计算器练习项目（GitHub Flow 实践）"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "JunxiangYellow" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.scripts]
+calculator = "calculator.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/JunxiangYellow/calculator"
+Issues = "https://github.com/JunxiangYellow/calculator/issues"
+Releases = "https://github.com/JunxiangYellow/calculator/releases"
+
+[tool.setuptools]
+packages = ["calculator"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py313"
@@ -5,13 +36,9 @@ target-version = "py313"
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
-[tool.ruff.lint.per-file-ignores]
-# 测试文件需要先改 sys.path 再导入 calc
-"tests/*" = ["E402"]
-
 [tool.coverage.run]
-source = ["."]
-omit = ["tests/*", ".venv/*"]
+source = ["calculator"]
+omit = ["calculator/__main__.py"]
 
 [tool.coverage.report]
 show_missing = true

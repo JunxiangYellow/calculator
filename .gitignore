@@ -13,6 +13,12 @@ env/
 .coverage
 htmlcov/
 
+# 打包产物
+build/
+dist/
+*.egg-info/
+*.whl
+
 # 环境变量与日志
 .env
 *.log
