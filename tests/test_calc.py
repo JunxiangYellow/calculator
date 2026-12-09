@@ -136,8 +136,9 @@ class TestMain(unittest.TestCase):
                 self.assertIn(expected, output)
 
     def test_invalid_choice(self):
-        code, _ = self.run_main(["9"])
-        self.assertEqual(code, "无效选项")
+        code, output = self.run_main(["9"])
+        self.assertEqual(code, 1)
+        self.assertIn("错误: 无效选项", output)
 
     def test_invalid_number(self):
         code, output = self.run_main(["1", "abc", "3"])
@@ -148,6 +149,11 @@ class TestMain(unittest.TestCase):
         code, output = self.run_main(["4", "1", "0"])
         self.assertEqual(code, 1)
         self.assertIn("错误: 除数不能为零", output)
+
+    def test_power_error(self):
+        code, output = self.run_main(["5", "0", "-1"])
+        self.assertEqual(code, 1)
+        self.assertIn("错误: 0 不能取负次方", output)
 
 
 if __name__ == "__main__":
