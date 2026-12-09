@@ -12,13 +12,13 @@
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python -m pip install -e . -r requirements-dev.txt
 ```
 
 运行程序：
 
 ```powershell
-.\.venv\Scripts\python calc.py
+.\.venv\Scripts\python -m calculator
 ```
 
 ## Issue 流程
@@ -78,6 +78,7 @@ Issue 记录“为什么做、做什么、怎样算完成”；PR 记录“具�
 | 缺陷修复 | `fix/<issue>-<slug>` | `fix/15-divide-zero` |
 | 文档 | `docs/<slug>` | `docs/collaboration` |
 | 工程/工具链 | `chore/<slug>` | `chore/quality-tooling` |
+| 重构 | `refactor/<issue>-<slug>` | `refactor/16-package-structure` |
 
 没有关联 Issue 时可以省略 `<issue>`，例如 `feature/sqrt`。
 
