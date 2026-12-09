@@ -30,6 +30,7 @@ Issue 记录“为什么做、做什么、怎样算完成”；PR 记录“具�
 - 缺陷、新功能、工程/文档任务：先开 Issue
 - 需要多个 commit、跨天或跨版本：必须开 Issue
 - 单 commit 的文案、配置小改动：可以直接提 PR，在描述里说明背景
+- 安全漏洞不要开公开 Issue，按 [SECURITY.md](SECURITY.md) 私密报告
 
 ### 标题与模板
 
