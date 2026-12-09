@@ -113,7 +113,7 @@ docs: 补充贡献指南
 .\.venv\Scripts\coverage report -m
 ```
 
-覆盖率门槛为 95%，低于门槛 CI 会失败。
+覆盖率门槛为 95%，低于门槛 CI 会失败。CI 同时运行 Linux 的 `test` 和 Windows 的 `test-windows`，两个检查都必须通过。Dependabot 每周检查 pip 与 GitHub Actions 依赖。
 
 ## Pull Request 流程
 
@@ -133,7 +133,7 @@ docs: 补充贡献指南
    ```
 
 4. 创建 PR，填写模板中的变更内容、关联 Issue 与测试结果。
-5. 等待 `test` 检查通过；若分支落后 `main`，先更新分支再合并。
+5. 等待 `test` 与 `test-windows` 检查通过；若分支落后 `main`，先更新分支再合并。
 6. 合并前逐条核对 Issue 的验收标准。
 7. 合并后清理：
 
@@ -149,6 +149,7 @@ docs: 补充贡献指南
 - 使用附注 tag：`git tag -a vX.Y.Z -m "vX.Y.Z 说明"`
 - 推送 tag：`git push origin vX.Y.Z`
 - 在 GitHub 基于 tag 创建 Release，可用 `--generate-notes` 自动汇总 PR
+- 发布 tag 受 repository ruleset 保护：`refs/tags/v*` 禁止删除和更新
 
 ## 代码风格
 
