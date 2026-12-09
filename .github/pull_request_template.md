@@ -26,4 +26,5 @@ Closes #
 - [ ] `ruff check .` 通过
 - [ ] `ruff format --check .` 通过
 - [ ] 覆盖率不低于 95%
+- [ ] 已逐条核对关联 Issue 的验收标准
 - [ ] 已同步更新相关文档

@@ -1,0 +1,59 @@
+name: 任务
+description: 记录工程、文档、重构或测试类工作
+title: "[Task] "
+labels: ["chore"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        用于 chore、docs、refactor、test 类任务。请把验收标准写成可勾选条目。
+  - type: dropdown
+    id: task_type
+    attributes:
+      label: 任务类型
+      options:
+        - 工程/工具链（chore）
+        - 文档（docs）
+        - 重构（refactor）
+        - 测试（test）
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景
+      description: 为什么要做？当前哪里不舒服？
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目标
+      description: 这次要达成什么？不要写成“优化一下”。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 写成可勾选条目，完成后逐条核对。
+      placeholder: |
+        - [ ] 具体产出已完成
+        - [ ] 相关文档已更新
+        - [ ] CI 的 test 检查通过
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: 范围外
+      description: 明确这次不做什么，防止范围膨胀。
+    validations:
+      required: false
+  - type: input
+    id: related
+    attributes:
+      label: 关联
+      description: 相关 Issue、分支或 PR，例如 #12、docs/12-xxx。
+    validations:
+      required: false

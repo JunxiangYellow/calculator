@@ -22,6 +22,17 @@ body:
     validations:
       required: true
   - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 完成后如何验证？写成可勾选条目。
+      placeholder: |
+        - [ ] 功能按期望方案工作
+        - [ ] 边界情况有明确行为
+        - [ ] 测试与 CI 通过
+    validations:
+      required: true
+  - type: textarea
     id: alternatives
     attributes:
       label: 备选方案

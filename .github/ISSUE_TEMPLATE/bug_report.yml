@@ -31,6 +31,17 @@ body:
       label: 期望行为
     validations:
       required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 修复后如何验证？写成可勾选条目。
+      placeholder: |
+        - [ ] 按复现步骤不再出现原问题
+        - [ ] 新增回归测试
+        - [ ] CI 的 test 检查通过
+    validations:
+      required: true
   - type: input
     id: version
     attributes:
