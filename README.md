@@ -80,6 +80,7 @@ calculator\
 │   ├── dependabot.yml    依赖自动更新
 │   └── pull_request_template.md  PR（Pull Request，合并请求）模板
 ├── LICENSE               MIT 许可证
+├── SECURITY.md           安全策略与漏洞报告方式
 ├── pyproject.toml        项目元数据、ruff 与 coverage 配置
 ├── requirements-dev.txt  开发依赖
 ├── CONTRIBUTING.md       贡献指南
@@ -109,6 +110,10 @@ calculator\
 ## 贡献
 
 分支命名、提交信息、PR 与发布流程详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 安全
+
+安全问题请不要开公开 Issue，按 [SECURITY.md](SECURITY.md) 私密报告。
 
 ## License
 
