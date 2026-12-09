@@ -75,4 +75,4 @@ calculator\
 
 ## 状态
 
-已实现加减乘除和幂运算五个运算，含 31 个单元测试、ruff 风格检查、覆盖率门槛与 GitHub Actions CI（Continuous Integration，持续集成）。
+已实现加减乘除和幂运算五个运算，含 32 个单元测试、ruff 风格检查、覆盖率门槛与 GitHub Actions CI（Continuous Integration，持续集成）。
